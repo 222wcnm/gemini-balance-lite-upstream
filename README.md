@@ -115,9 +115,16 @@ Youtube: [https://www.youtube.com/@Tech_Shrimp](https://www.youtube.com/@Tech_Sh
 ### Gemini 代理
 
 可以使用 Gemini 的原生 API 格式进行代理请求。
+
+模型列表也会直接代理，可供客户端自动刷新：
+```bash
+curl --location 'https://<YOUR_DEPLOYED_DOMAIN>/v1beta/models' \
+--header 'x-goog-api-key: <YOUR_GEMINI_API_KEY_1>,<YOUR_GEMINI_API_KEY_2>'
+```
+
 **Curl 示例:**
 ```bash
-curl -X POST --location 'https://<YOUR_DEPLOYED_DOMAIN>/v1beta/models/gemini-2.5-pro:generateContent' \
+curl --location 'https://<YOUR_DEPLOYED_DOMAIN>/v1beta/models/gemini-2.5-pro:generateContent' \
 --header 'Content-Type: application/json' \
 --header 'x-goog-api-key: <YOUR_GEMINI_API_KEY_1>,<YOUR_GEMINI_API_KEY_2>' \
 --data '{
@@ -135,7 +142,7 @@ curl -X POST --location 'https://<YOUR_DEPLOYED_DOMAIN>/v1beta/models/gemini-2.5
 ```
 **Curl 示例:（流式）**
 ```bash
-curl -X POST --location 'https://<YOUR_DEPLOYED_DOMAIN>/v1beta/models/gemini-2.5-pro:generateContent?alt=sse' \
+curl --location 'https://<YOUR_DEPLOYED_DOMAIN>/v1beta/models/gemini-2.5-pro:generateContent?alt=sse' \
 --header 'Content-Type: application/json' \
 --header 'x-goog-api-key: <YOUR_GEMINI_API_KEY_1>,<YOUR_GEMINI_API_KEY_2>' \
 --data '{
@@ -160,7 +167,7 @@ curl -X POST --location 'https://<YOUR_DEPLOYED_DOMAIN>/v1beta/models/gemini-2.5
 
 **Curl 示例:**
 ```bash
-curl -X POST --location 'https://<YOUR_DEPLOYED_DOMAIN>/verify' \
+curl --location 'https://<YOUR_DEPLOYED_DOMAIN>/verify' \
 --header 'x-goog-api-key: <YOUR_GEMINI_API_KEY_1>,<YOUR_GEMINI_API_KEY_2>'
 ```
 
@@ -170,7 +177,7 @@ curl -X POST --location 'https://<YOUR_DEPLOYED_DOMAIN>/verify' \
 
 **Curl 示例:**
 ```bash
-curl -X POST --location 'https://<YOUR_DEPLOYED_DOMAIN>/chat/completions' \
+curl --location 'https://<YOUR_DEPLOYED_DOMAIN>/chat/completions' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer <YOUR_GEMINI_API_KEY>' \
 --data '{

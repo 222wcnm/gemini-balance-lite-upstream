@@ -86,7 +86,7 @@ const makeHeaders = (apiKey, more) => ({
 });
 
 async function handleModels (apiKey) {
-  const response = await fetch(`${BASE_URL}/${API_VERSION}/models`, {
+  const response = await fetch(`${BASE_URL}/${API_VERSION}/models?pageSize=1000`, {
     headers: makeHeaders(apiKey),
   });
   let { body } = response;
